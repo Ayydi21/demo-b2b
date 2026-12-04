@@ -6,7 +6,7 @@ export default function Hero() {
       className="relative text-white"
       style={{
         backgroundImage:
-          "url('/banners/banner1.JPG')",
+          "url('/banners/banner1.jpg')",
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
