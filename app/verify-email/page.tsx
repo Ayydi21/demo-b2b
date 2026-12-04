@@ -1,30 +1,23 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { useSearchParams } from "next/navigation";
+import { Suspense, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 
 import {
   showSuccess,
   showError,
 } from "@/src/lib/toast";
 
-export default function VerifyEmailPage() {
+function VerifyEmailContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
 
-  const searchParams =
-    useSearchParams();
+  const [email, setEmail] = useState(
+    searchParams.get("email") || ""
+  );
 
-  const [email, setEmail] =
-    useState(
-      searchParams.get("email") || ""
-    );
-
-  const [otp, setOtp] =
-    useState("");
-
-  const [loading, setLoading] =
-    useState(false);
+  const [otp, setOtp] = useState("");
+  const [loading, setLoading] = useState(false);
 
   async function handleVerify(
     e: React.FormEvent
@@ -34,29 +27,26 @@ export default function VerifyEmailPage() {
     try {
       setLoading(true);
 
-      const response =
-        await fetch(
-          "/api/auth/verify-email",
-          {
-            method: "POST",
-            headers: {
-              "Content-Type":
-                "application/json",
-            },
-            body: JSON.stringify({
-              email,
-              otp,
-            }),
-          }
-        );
+      const response = await fetch(
+        "/api/auth/verify-email",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type":
+              "application/json",
+          },
+          body: JSON.stringify({
+            email,
+            otp,
+          }),
+        }
+      );
 
       const data =
         await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          data.error
-        );
+        throw new Error(data.error);
       }
 
       showSuccess(
@@ -104,9 +94,7 @@ export default function VerifyEmailPage() {
               required
               value={email}
               onChange={(e) =>
-                setEmail(
-                  e.target.value
-                )
+                setEmail(e.target.value)
               }
               className="w-full border rounded-lg p-3"
               placeholder="Enter your email"
@@ -124,9 +112,7 @@ export default function VerifyEmailPage() {
               maxLength={6}
               value={otp}
               onChange={(e) =>
-                setOtp(
-                  e.target.value
-                )
+                setOtp(e.target.value)
               }
               className="w-full border rounded-lg p-3 text-center text-xl tracking-widest"
               placeholder="123456"
@@ -145,5 +131,13 @@ export default function VerifyEmailPage() {
         </form>
       </div>
     </div>
+  );
+}
+
+export default function VerifyEmailPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <VerifyEmailContent />
+    </Suspense>
   );
 }

@@ -2,21 +2,17 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 
-export default function RegistrationPendingPage() {
-  const searchParams =
-    useSearchParams();
+function RegistrationPendingContent() {
+  const searchParams = useSearchParams();
 
-  const email =
-    searchParams.get("email") || "";
+  const email = searchParams.get("email") || "";
 
-  // Replace with your WhatsApp number
-  const adminPhone =
-    "+919940287799";
+  const adminPhone = "+919940287799";
 
-  const message =
-    encodeURIComponent(
-      `New Dealer Registration Approval Request
+  const message = encodeURIComponent(
+    `New Dealer Registration Approval Request
 
 Email: ${email}
 
@@ -24,34 +20,26 @@ The user has completed email verification and is requesting account approval.
 
 Please review the account in the admin dashboard.
 
-Admin Dashboard:
-http://localhost:3000/admin/users
-
 Thank you!`
-    );
+  );
 
-  const whatsappUrl =
-    `https://wa.me/${adminPhone}?text=${message}`;
+  const whatsappUrl = `https://wa.me/${adminPhone}?text=${message}`;
 
   return (
     <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4">
       <div className="max-w-xl w-full bg-white rounded-2xl shadow-lg p-10 text-center">
-        <div className="text-6xl mb-4">
-          ✅
-        </div>
+        <div className="text-6xl mb-4">✅</div>
 
         <h1 className="text-3xl font-bold mb-4">
           Registration Submitted
         </h1>
 
         <p className="text-gray-600 mb-2">
-          Your email has been verified
-          successfully.
+          Your email has been verified successfully.
         </p>
 
         <p className="text-gray-600 mb-8">
-          Your account is currently waiting
-          for admin approval.
+          Your account is currently waiting for admin approval.
         </p>
 
         <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-8">
@@ -60,9 +48,7 @@ Thank you!`
           </p>
 
           <p className="text-sm text-yellow-700 mt-2">
-            Please notify our team via
-            WhatsApp to speed up the
-            approval process.
+            Please notify our team via WhatsApp to speed up the approval process.
           </p>
         </div>
 
@@ -83,5 +69,13 @@ Thank you!`
         </Link>
       </div>
     </div>
+  );
+}
+
+export default function RegistrationPendingPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <RegistrationPendingContent />
+    </Suspense>
   );
 }
