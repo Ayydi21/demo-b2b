@@ -1,0 +1,13 @@
+tagNo,designNo,name,purity,grossWeight,netWeight,price,stockQty,category,imageUrl,description
+TAG004,DES004,Pendant,22KT,15.4,14.4,0,50,Pendant,/uploads/pendant.jpg,
+TAG005,DES005,Rings,22KT,14.6,13.6,0,56,Rings,/uploads/ring.jpg,
+TAG006,DES006,Anklet,22KT,18.6,17.6,0,45,Anklet,/uploads/anklet.jpg,
+TAG007,DES007,Pendant,22KT,12.5,11.5,0,85,Pendant,/uploads/pendant.jpg,
+TAG008,DES008,Chain Pendant,22KT,14.8,13.8,0,55,Chain Pendant,/uploads/chain-pendant.jpg,
+TAG009,DES009,Necklaces,22KT,19.5,18.5,0,62,Necklaces,/uploads/necklace-1.jpg,
+TAG010,DES010,Anklet,22KT,17.2,16.2,0,86,Anklet,/uploads/anklet-1.jpg,
+TAG011,DES011,Bracelets,22KT,18.6,17.6,0,45,Bracelets,/uploads/bracelets.jpg,
+TAG012,DES012,Ear Rings,22KT,13.8,12.8,0,56,Ear Rings,/uploads/ear-rings.jpg,
+TAG013,DES013,Ear Rings,22KT,16.7,15.7,0,58,Ear Rings,/uploads/ear-rings-1.jpg,
+TAG014,DES014,Bangles,22KT,19.1,18.1,0,13,Bangles,/uploads/bangles.jpg,
+TAG015,DES015,Nose Pin,22KT,4.5,3.5,0,86,Nose Pin,/uploads/nose-pin.jpg,

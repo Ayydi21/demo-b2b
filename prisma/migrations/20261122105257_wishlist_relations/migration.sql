@@ -1,0 +1,1 @@
+-- Migration was rolled back and intentionally left empty

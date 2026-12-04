@@ -1,0 +1,314 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  CUSTOMER
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+model Category {
+  id   String @id @default(uuid())
+  name String @unique
+
+  imageUrl String?
+
+  products Product[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model MetalRate {
+  id String @id @default(uuid())
+
+  metalType String
+
+  purity String
+
+  ratePerGram Float
+
+  isActive Boolean @default(true)
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+}
+
+model Product {
+  id String @id @default(uuid())
+
+  tagNo String @unique
+
+  designNo String
+
+  name String
+
+  categoryId String?
+
+  category Category? @relation(fields: [categoryId], references: [id])
+
+  description String?
+
+  imageUrl String?
+
+  purity String?
+
+  grossWeight Float @default(0)
+
+  netWeight Float @default(0)
+
+  metalType String?
+
+  makingCharge Float? @default(0)
+
+  wastagePercent Float? @default(0)
+
+  price Float @default(0)
+
+  stockQty Int @default(0)
+
+  isDeleted Boolean @default(false)
+
+  wishlists    Wishlist[]
+  orderItems   OrderItem[]
+  reviews      Review[]
+  enquiryItems EnquiryItem[]
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+}
+
+enum UserStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model User {
+  id String @id @default(uuid())
+
+  email String @unique
+
+  phone String @unique
+
+  passwordHash String
+
+  firstName String
+
+  lastName String
+
+  // Jewellery B2B Fields
+  companyName String?
+
+  gstNumber String?
+
+  businessType String?
+
+  city String?
+
+  state String?
+
+  status UserStatus @default(PENDING)
+
+  role UserRole @default(CUSTOMER)
+
+  isActive Boolean @default(true)
+
+  emailVerified Boolean @default(false)
+
+  emailOtp String?
+
+  emailOtpExpiry DateTime?
+
+  addresses Address[]
+
+  orders Order[]
+
+  wishlists Wishlist[]
+
+  reviews Review[]
+
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime  @updatedAt
+  enquiries Enquiry[]
+}
+
+model Order {
+  id     String      @id @default(uuid())
+  total  Float
+  status OrderStatus @default(PENDING)
+
+  userId String?
+
+  user User? @relation(fields: [userId], references: [id])
+
+  items OrderItem[]
+
+  shippingName  String?
+  shippingPhone String?
+
+  shippingAddress1 String?
+  shippingAddress2 String?
+
+  shippingCity       String?
+  shippingState      String?
+  shippingPostalCode String?
+  shippingCountry    String?
+
+  trackingNumber String?
+  courierPartner String?
+
+  createdAt DateTime @default(now())
+}
+
+model Wishlist {
+  id String @id @default(uuid())
+
+  userId    String
+  productId String
+
+  user    User    @relation(fields: [userId], references: [id])
+  product Product @relation(fields: [productId], references: [id])
+
+  createdAt DateTime @default(now())
+}
+
+model OrderItem {
+  id String @id @default(uuid())
+
+  orderId   String
+  productId String
+
+  quantity Int
+  price    Float
+
+  order   Order   @relation(fields: [orderId], references: [id])
+  product Product @relation(fields: [productId], references: [id])
+}
+
+enum EnquiryStatus {
+  NEW
+  CONTACTED
+  QUOTATION_SENT
+  ORDER_CONFIRMED
+  CLOSED
+}
+
+enum QuotationStatus {
+  DRAFT
+  SENT
+  ACCEPTED
+  REJECTED
+}
+
+model Enquiry {
+  id String @id @default(uuid())
+
+  userId String
+
+  notes String?
+
+  status EnquiryStatus @default(NEW)
+
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  items EnquiryItem[]
+
+  quotations Quotation[]
+}
+
+model EnquiryItem {
+  id String @id @default(uuid())
+
+  enquiryId String
+
+  productId String
+
+  quantity Int
+
+  enquiry Enquiry @relation(fields: [enquiryId], references: [id])
+
+  product Product @relation(fields: [productId], references: [id])
+}
+
+model Quotation {
+  id String @id @default(uuid())
+
+  enquiryId String
+
+  quotationNumber String @unique
+
+  status QuotationStatus @default(DRAFT)
+
+  notes String?
+
+  pdfUrl String?
+
+  grandTotal Float?
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  enquiry Enquiry @relation(fields: [enquiryId], references: [id])
+}
+
+model Review {
+  id String @id @default(uuid())
+
+  rating  Int
+  comment String
+
+  userId    String
+  productId String
+
+  user    User    @relation(fields: [userId], references: [id])
+  product Product @relation(fields: [productId], references: [id])
+
+  createdAt DateTime @default(now())
+}
+
+model Address {
+  id String @id @default(uuid())
+
+  userId String
+
+  label String? // Home, Office etc.
+
+  fullName String
+  phone    String
+
+  addressLine1 String
+  addressLine2 String?
+
+  city       String
+  state      String
+  postalCode String
+  country    String
+
+  isDefault Boolean @default(false)
+
+  user User @relation(fields: [userId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
