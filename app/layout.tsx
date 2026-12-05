@@ -3,7 +3,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Providers from "./providers";
 import Script from "next/script";
-import NextTopLoader from "nextjs-toploader";
+import PageLoader from "@/components/PageLoader";
 
 
 export default function RootLayout({
@@ -17,11 +17,7 @@ export default function RootLayout({
 
         <Script src="https://checkout.razorpay.com/v1/checkout.js" />
 
-        <NextTopLoader
-          color="#eab308"
-          height={3}
-          showSpinner={false}
-        />
+        <PageLoader />
 
         <Providers>
 
