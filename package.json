@@ -17,6 +17,7 @@
     "csv-parse": "^7.0.3",
     "next": "16.4.6",
     "next-auth": "^4.24.15",
+    "nextjs-toploader": "^3.9.17",
     "nodemailer": "^7.0.13",
     "pdf-lib": "^1.17.1",
     "pdfkit": "^0.21.0",
