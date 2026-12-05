@@ -18,6 +18,17 @@ export default function Navbar() {
   const { data: session } =
     useSession();
 
+  const [open, setOpen] =
+    useState(false);
+
+  const [
+    mobileMenuOpen,
+    setMobileMenuOpen,
+  ] = useState(false);
+
+  const dropdownRef =
+    useRef<HTMLDivElement>(null);
+
   const items = useCartStore(
     (state) => state.items
   );
@@ -27,12 +38,6 @@ export default function Navbar() {
       total + (item.quantity || 1),
     0
   );
-
-  const [open, setOpen] =
-    useState(false);
-
-  const dropdownRef =
-    useRef<HTMLDivElement>(null);
 
   const isAdmin =
     (session?.user as any)?.role ===
@@ -66,49 +71,70 @@ export default function Navbar() {
   }, []);
 
   return (
-    <nav className="bg-slate-900 text-white">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        <Link
-          href={
-            isAdmin ? "/admin" : "/"
-          }
-          className="text-2xl font-bold"
-        >
-          Kochar B2B
-        </Link>
+    <>
+      <nav className="bg-slate-900 text-white">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
 
-        <div className="flex gap-6 items-center">
           <Link
             href={
-              isAdmin ? "/admin" : "/"
+              isAdmin
+                ? "/admin"
+                : "/"
             }
-            className="hover:text-gray-300"
+            className="text-2xl font-bold"
           >
-            Home
+            Kochar B2B
           </Link>
 
-          <Link
-            href="/products"
-            className="hover:text-gray-300"
+          {/* Mobile Menu Button */}
+
+          <button
+            type="button"
+            className="md:hidden text-3xl"
+            onClick={() =>
+              setMobileMenuOpen(
+                !mobileMenuOpen
+              )
+            }
           >
-            Products
-          </Link>
+            ☰
+          </button>
 
-          {/* Customer Menu */}
+          {/* Desktop Menu */}
 
-          {session &&
-            !isAdmin && (
-              <>
-                <Link
-                  href="/cart"
-                  className="relative hover:text-gray-300"
-                >
-                  🛒 Cart
+          <div className="hidden md:flex gap-6 items-center">
 
-                  {cartCount >
-                    0 && (
-                    <span
-                      className="
+            <Link
+              href={
+                isAdmin
+                  ? "/admin"
+                  : "/"
+              }
+              className="hover:text-gray-300"
+            >
+              Home
+            </Link>
+
+            <Link
+              href="/products"
+              className="hover:text-gray-300"
+            >
+              Products
+            </Link>
+
+            {session &&
+              !isAdmin && (
+                <>
+                  <Link
+                    href="/cart"
+                    className="relative hover:text-gray-300"
+                  >
+                    🛒 Cart
+
+                    {cartCount >
+                      0 && (
+                      <span
+                        className="
                         absolute
                         -top-2
                         -right-4
@@ -123,204 +149,312 @@ export default function Navbar() {
                         rounded-full
                         px-1
                       "
-                    >
-                      {cartCount}
-                    </span>
-                  )}
+                      >
+                        {cartCount}
+                      </span>
+                    )}
+                  </Link>
+
+                  <Link
+                    href="/orders"
+                    className="hover:text-gray-300"
+                  >
+                    Orders
+                  </Link>
+
+                  <Link
+                    href="/wishlist"
+                    className="hover:text-gray-300"
+                  >
+                    Wishlist
+                  </Link>
+                </>
+              )}
+
+            {isAdmin && (
+              <>
+                <Link
+                  href="/admin"
+                  className="hover:text-gray-300"
+                >
+                  Dashboard
                 </Link>
 
                 <Link
-                  href="/orders"
+                  href="/admin/orders"
                   className="hover:text-gray-300"
                 >
                   Orders
                 </Link>
 
                 <Link
-                  href="/wishlist"
+                  href="/admin/products"
                   className="hover:text-gray-300"
                 >
-                  Wishlist
+                  Manage Products
                 </Link>
               </>
             )}
 
-          {/* Admin Menu */}
-
-          {isAdmin && (
-            <>
-              <Link
-                href="/admin"
-                className="hover:text-gray-300"
+            {session ? (
+              <div
+                className="relative"
+                ref={dropdownRef}
               >
-                Dashboard
-              </Link>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setOpen(!open)
+                  }
+                  className="flex items-center gap-2 hover:text-gray-300"
+                >
+                  👤
+                  {
+                    session.user
+                      ?.name
+                  }{" "}
+                  ▼
+                </button>
 
-              <Link
-                href="/admin/orders"
-                className="hover:text-gray-300"
-              >
-                Orders
-              </Link>
+                {open && (
+                  <div className="absolute right-0 mt-3 w-56 bg-white text-black rounded-lg shadow-lg overflow-hidden z-50">
 
-              <Link
-                href="/admin/products"
-                className="hover:text-gray-300"
-              >
-                Manage Products
-              </Link>
-            </>
-          )}
+                    <div className="px-4 py-3 border-b bg-gray-50">
 
-          {/* User Menu */}
+                      <p className="font-semibold">
+                        {
+                          (
+                            session.user as any
+                          )
+                            ?.name
+                        }
+                      </p>
 
-          {session ? (
-            <div
-              className="relative"
-              ref={dropdownRef}
-            >
-              <button
-                type="button"
-                onClick={() =>
-                  setOpen(!open)
-                }
-                className="flex items-center gap-2 hover:text-gray-300"
-              >
-                👤
-                {session.user?.name} ▼
-              </button>
+                      <p className="text-xs text-gray-500 break-all">
+                        {
+                          (
+                            session.user as any
+                          )
+                            ?.email
+                        }
+                      </p>
 
-              {open && (
-                <div className="absolute right-0 mt-3 w-56 bg-white text-black rounded-lg shadow-lg overflow-hidden z-50">
-                  <div className="px-4 py-3 border-b bg-gray-50">
-                    <p className="font-semibold">
-                      {
-                        (
-                          session.user as any
-                        )?.name
+                    </div>
+
+                    <Link
+                      href="/profile"
+                      onClick={() =>
+                        setOpen(false)
                       }
-                    </p>
+                      className="block px-4 py-3 hover:bg-gray-100"
+                    >
+                      Profile
+                    </Link>
 
-                    <p className="text-xs text-gray-500 break-all">
-                      {
-                        (
-                          session.user as any
-                        )?.email
-                      }
-                    </p>
+                    {!isAdmin && (
+                      <>
+                        <Link
+                          href="/profile/addresses"
+                          onClick={() =>
+                            setOpen(false)
+                          }
+                          className="block px-4 py-3 hover:bg-gray-100"
+                        >
+                          Addresses
+                        </Link>
+
+                        <Link
+                          href="/orders"
+                          onClick={() =>
+                            setOpen(false)
+                          }
+                          className="block px-4 py-3 hover:bg-gray-100"
+                        >
+                          My Orders
+                        </Link>
+                      </>
+                    )}
+
+                    {isAdmin && (
+                      <>
+                        <Link
+                          href="/admin"
+                          onClick={() =>
+                            setOpen(false)
+                          }
+                          className="block px-4 py-3 hover:bg-gray-100"
+                        >
+                          Admin Dashboard
+                        </Link>
+
+                        <Link
+                          href="/admin/users"
+                          onClick={() =>
+                            setOpen(false)
+                          }
+                          className="block px-4 py-3 hover:bg-gray-100"
+                        >
+                          Manage Users
+                        </Link>
+                      </>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOpen(false);
+
+                        try {
+                          useCartStore
+                            .getState?.()
+                            ?.clearCart?.();
+                        } catch {}
+
+                        signOut({
+                          callbackUrl:
+                            "/",
+                        });
+                      }}
+                      className="w-full text-left px-4 py-3 text-red-600 hover:bg-red-50"
+                    >
+                      Logout
+                    </button>
+
                   </div>
+                )}
+              </div>
+            ) : (
+              <Link
+                href="/login"
+                className="hover:text-gray-300"
+              >
+                Login
+              </Link>
+            )}
+
+          </div>
+
+        </div>
+      </nav>
+
+      {/* Mobile Menu */}
+
+      {mobileMenuOpen && (
+        <div className="md:hidden bg-slate-900 text-white border-t border-slate-700">
+
+          <div className="flex flex-col">
+
+            <Link
+              href={
+                isAdmin
+                  ? "/admin"
+                  : "/"
+              }
+              className="px-6 py-4 border-b border-slate-700"
+              onClick={() =>
+                setMobileMenuOpen(
+                  false
+                )
+              }
+            >
+              Home
+            </Link>
+
+            <Link
+              href="/products"
+              className="px-6 py-4 border-b border-slate-700"
+              onClick={() =>
+                setMobileMenuOpen(
+                  false
+                )
+              }
+            >
+              Products
+            </Link>
+
+            {session &&
+              !isAdmin && (
+                <>
+                  <Link
+                    href="/cart"
+                    className="px-6 py-4 border-b border-slate-700"
+                    onClick={() =>
+                      setMobileMenuOpen(
+                        false
+                      )
+                    }
+                  >
+                    Cart ({cartCount})
+                  </Link>
+
+                  <Link
+                    href="/orders"
+                    className="px-6 py-4 border-b border-slate-700"
+                    onClick={() =>
+                      setMobileMenuOpen(
+                        false
+                      )
+                    }
+                  >
+                    Orders
+                  </Link>
+
+                  <Link
+                    href="/wishlist"
+                    className="px-6 py-4 border-b border-slate-700"
+                    onClick={() =>
+                      setMobileMenuOpen(
+                        false
+                      )
+                    }
+                  >
+                    Wishlist
+                  </Link>
 
                   <Link
                     href="/profile"
+                    className="px-6 py-4 border-b border-slate-700"
                     onClick={() =>
-                      setOpen(false)
+                      setMobileMenuOpen(
+                        false
+                      )
                     }
-                    className="block px-4 py-3 hover:bg-gray-100"
                   >
                     Profile
                   </Link>
 
-                  {session && !isAdmin && (
-                    <>
-                      <Link
-                        href="/profile/addresses"
-                        onClick={() =>
-                          setOpen(false)
-                        }
-                        className="block px-4 py-3 hover:bg-gray-100"
-                      >
-                        Addresses
-                      </Link>
-
-                      <Link
-                        href="/orders"
-                        onClick={() =>
-                          setOpen(false)
-                        }
-                        className="block px-4 py-3 hover:bg-gray-100"
-                      >
-                        My Orders
-                      </Link>
-                    </>
-                  )}
-
-                  {session && isAdmin && (
-                    <>
-                      <Link
-                        href="/admin"
-                        onClick={() =>
-                          setOpen(false)
-                        }
-                        className="block px-4 py-3 hover:bg-gray-100"
-                      >
-                        Admin Dashboard
-                      </Link>
-
-                      <Link
-                        href="/admin/orders"
-                        onClick={() =>
-                          setOpen(false)
-                        }
-                        className="block px-4 py-3 hover:bg-gray-100"
-                      >
-                        Manage Orders
-                      </Link>
-
-                      <Link
-                        href="/admin/products"
-                        onClick={() =>
-                          setOpen(false)
-                        }
-                        className="block px-4 py-3 hover:bg-gray-100"
-                      >
-                        Manage Products
-                      </Link>
-
-                      <Link
-                        href="/admin/users"
-                        onClick={() =>
-                          setOpen(false)
-                        }
-                        className="block px-4 py-3 hover:bg-gray-100"
-                      >
-                        Manage Users
-                      </Link>
-                    </>
-                  )}
-
                   <button
-                    type="button"
-                    onClick={() => {
-                      setOpen(false);
-
-                      try {
-                        useCartStore
-                          .getState?.()
-                          ?.clearCart?.();
-                      } catch {}
-
+                    className="px-6 py-4 text-left text-red-400"
+                    onClick={() =>
                       signOut({
                         callbackUrl:
                           "/",
-                      });
-                    }}
-                    className="w-full text-left px-4 py-3 text-red-600 hover:bg-red-50"
+                      })
+                    }
                   >
                     Logout
                   </button>
-                </div>
+                </>
               )}
-            </div>
-          ) : (
-            <Link
-              href="/login"
-              className="hover:text-gray-300"
-            >
-              Login
-            </Link>
-          )}
+
+            {!session && (
+              <Link
+                href="/login"
+                className="px-6 py-4"
+                onClick={() =>
+                  setMobileMenuOpen(
+                    false
+                  )
+                }
+              >
+                Login
+              </Link>
+            )}
+
+          </div>
+
         </div>
-      </div>
-    </nav>
+      )}
+    </>
   );
 }
