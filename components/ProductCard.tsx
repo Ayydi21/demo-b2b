@@ -4,6 +4,7 @@ import AddToWishlistButton from "@/components/AddToWishlistButton";
 
 interface ProductCardProps {
   product: {
+    totalStoneWeight?: number | null;
     id: string;
     tagNo?: string | null;
     designNo?: string | null;
@@ -65,7 +66,13 @@ export default function ProductCard({
 
         <Link href={`/products/${product.id}`}>
           <h3 className="text-2xl font-bold hover:text-amber-600 transition">
-            {product.name}
+            {product.name
+              .toLowerCase()
+              .replace(
+                /\b\w/g,
+                (c) =>
+                  c.toUpperCase()
+            )}
           </h3>
         </Link>
 
@@ -105,29 +112,51 @@ export default function ProductCard({
             </span>
           </div>
 
+          {(product.totalStoneWeight ?? 0) > 0 && (
+            <div className="mt-2">
+              <span className="inline-flex items-center px-2 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-medium">
+                💎 {product.totalStoneWeight} g Stone
+              </span>
+            </div>
+          )}
+
         </div>
 
-        <div className="grid grid-cols-2 gap-2 mt-3">
+        <div className="mt-3 rounded-xl bg-gray-50 p-3">
 
-          <div className="bg-gray-50 rounded-lg p-2 text-center">
-            <div className="text-[11px] text-gray-500">
+          <div className="flex justify-between text-sm">
+            <span className="text-gray-500">
               Gross Wt
-            </div>
+            </span>
 
-            <div className="font-bold">
+            <span className="font-semibold">
               {product.grossWeight ?? 0} g
-            </div>
+            </span>
           </div>
 
-          <div className="bg-gray-50 rounded-lg p-2 text-center">
-            <div className="text-[11px] text-gray-500">
+          <div className="flex justify-between text-sm mt-1">
+            <span className="text-gray-500">
               Net Wt
-            </div>
+            </span>
 
-            <div className="font-bold">
+            <span className="font-semibold">
               {product.netWeight ?? 0} g
-            </div>
+            </span>
           </div>
+
+          {(product.totalStoneWeight ?? 0) > 0 && (
+            <div className="flex justify-between text-sm mt-1">
+
+              <span className="text-gray-600">
+                Stone
+              </span>
+
+              <span className="font-semibold text-gray-700">
+                {product.totalStoneWeight} g
+              </span>
+
+            </div>
+          )}
 
         </div>
 

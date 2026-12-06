@@ -54,6 +54,7 @@ export default async function ProductsPage({
     }),
   };
 
+
   const totalProducts =
     await prisma.product.count({
       where: whereClause,
@@ -82,7 +83,7 @@ export default async function ProductsPage({
         name: "desc" as const,
       }
     : {
-        createdAt:
+        updatedAt:
           "desc" as const,
       };
 

@@ -64,6 +64,18 @@ export default function CategorySidebar() {
     }
   }, [selectedCategory]);
 
+  function titleCase(
+    value: string
+  ) {
+    return value
+      .toLowerCase()
+      .replace(
+        /\b\w/g,
+        (c) =>
+          c.toUpperCase()
+      );
+  }
+
   const navigateToCategory = (
     categoryName?: string
   ) => {
@@ -130,7 +142,8 @@ export default function CategorySidebar() {
                   : "hover:text-blue-600"
               }`}
             >
-              {category.name}
+              {titleCase(category.name)}
+
             </li>
           )
         )}

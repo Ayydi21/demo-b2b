@@ -48,6 +48,28 @@ model MetalRate {
   updatedAt DateTime @updatedAt
 }
 
+model ProductStone {
+  id String @id @default(uuid())
+
+  productId String
+
+  lineNumber Int?
+
+  stoneCode String?
+
+  stoneSize String?
+
+  pcs Int?
+
+  stoneWeight Float?
+
+  stoneCost Float?
+
+  stoneMrp Float?
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
 model Product {
   id String @id @default(uuid())
 
@@ -65,23 +87,39 @@ model Product {
 
   imageUrl String?
 
+  // Metal
+
+  metalType String?
+
   purity String?
 
   grossWeight Float @default(0)
 
   netWeight Float @default(0)
 
-  metalType String?
+  // Manufacturing
 
   makingCharge Float? @default(0)
 
   wastagePercent Float? @default(0)
 
+  // Legacy
+
   price Float @default(0)
 
-  stockQty Int @default(0)
+  stockQty Int @default(1)
 
   isDeleted Boolean @default(false)
+
+  totalStonePcs Int? @default(0)
+
+  totalStoneWeight Float? @default(0)
+
+  totalStoneMrp Float? @default(0)
+
+  // Relations
+
+  stones ProductStone[]
 
   wishlists    Wishlist[]
   orderItems   OrderItem[]
@@ -142,7 +180,6 @@ model User {
   wishlists Wishlist[]
 
   reviews Review[]
-
 
   createdAt DateTime @default(now())
 

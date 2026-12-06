@@ -24,6 +24,7 @@ export default async function ProductPage({
       include: {
         reviews: true,
         category: true,
+        stones: true,
       },
     });
 
@@ -144,23 +145,26 @@ export default async function ProductPage({
 
               <div>
                 <p className="text-sm text-gray-500">
-                  Making Charge
+                  Stone Weight
                 </p>
 
-                <p className="font-semibold">
-                  {product.makingCharge || 0}
+                <p className="font-semibold text-purple-700">
+                  {product.totalStoneWeight || 0}
+                  g
                 </p>
               </div>
 
               <div>
                 <p className="text-sm text-gray-500">
-                  Wastage %
+                  Stone PCS
                 </p>
 
                 <p className="font-semibold">
-                  {product.wastagePercent || 0}%
+                  {product.totalStonePcs || 0}
                 </p>
               </div>
+
+              
 
             </div>
           </div>
@@ -226,6 +230,100 @@ export default async function ProductPage({
         </div>
 
       </div>
+
+      {product.stones.length > 0 && (
+        <div className="mt-12">
+
+          <h2 className="text-3xl font-bold mb-6">
+            Stone Details
+          </h2>
+
+          <div className="overflow-x-auto">
+
+            <table className="w-full border rounded-xl overflow-hidden">
+
+              <thead className="bg-gray-100">
+
+                <tr>
+
+                  <th className="p-3 border">
+                    #
+                  </th>
+
+                  <th className="p-3 border">
+                    Code
+                  </th>
+
+                  <th className="p-3 border">
+                    Size
+                  </th>
+
+                  <th className="p-3 border">
+                    PCS
+                  </th>
+
+                  <th className="p-3 border">
+                    Weight
+                  </th>
+
+                  <th className="p-3 border">
+                    Cost
+                  </th>
+
+                  <th className="p-3 border">
+                    MRP
+                  </th>
+
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                {product.stones.map(
+                  (stone) => (
+                    <tr key={stone.id}>
+
+                      <td className="p-3 border">
+                        {stone.lineNumber}
+                      </td>
+
+                      <td className="p-3 border">
+                        {stone.stoneCode}
+                      </td>
+
+                      <td className="p-3 border">
+                        {stone.stoneSize}
+                      </td>
+
+                      <td className="p-3 border">
+                        {stone.pcs}
+                      </td>
+
+                      <td className="p-3 border">
+                        {stone.stoneWeight}
+                      </td>
+
+                      <td className="p-3 border">
+                        {stone.stoneCost}
+                      </td>
+
+                      <td className="p-3 border">
+                        {stone.stoneMrp}
+                      </td>
+
+                    </tr>
+                  )
+                )}
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+      )}
 
       {/* Reviews Section */}
       <div className="mt-16">

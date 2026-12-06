@@ -262,7 +262,7 @@ export default function ImportProductsPage() {
             href="/api/admin/products/sample-csv"
             className="bg-blue-600 text-white px-6 py-3 rounded-lg inline-block mr-4"
           >
-            Download Sample CSV
+            Download Jewellery Sample CSV
           </a>
           <div>
             <label className="block mb-2 font-medium">
@@ -381,83 +381,131 @@ export default function ImportProductsPage() {
                 </div>
               </div>
 
-              <div className="overflow-auto">
-                <table className="w-full border">
-                  <thead>
-                    <tr className="bg-gray-100">
-                      <th className="p-2 border">
+              <div className="overflow-x-auto overflow-y-auto max-h-[70vh] border rounded-lg bg-white">
+
+                <table className="min-w-[1800px] w-full">
+
+                  <thead className="sticky top-0 bg-gray-100 z-10">
+
+                    <tr>
+
+                      <th className="p-3 border">
                         Tag No
                       </th>
 
-                      <th className="p-2 border">
+                      <th className="p-3 border">
+                        Design No
+                      </th>
+
+                      <th className="p-3 border">
+                        Category
+                      </th>
+
+                      <th className="p-3 border">
                         Product
                       </th>
 
-                      <th className="p-2 border">
-                        Action
+                      <th className="p-3 border">
+                        Metal
                       </th>
 
-                      <th className="p-2 border">
-                        Current Price
+                      <th className="p-3 border">
+                        Purity
                       </th>
 
-                      <th className="p-2 border">
-                        New Price
+                      <th className="p-3 border">
+                        Gross Wt
                       </th>
+
+                      <th className="p-3 border">
+                        Net Wt
+                      </th>
+
+                      <th className="p-3 border">
+                        Stone PCS
+                      </th>
+
+                      <th className="p-3 border">
+                        Stone Weight
+                      </th>
+
+                      <th className="p-3 border">
+                        Stone MRP
+                      </th>
+
+                      <th className="p-3 border">
+                        Stone Rows
+                      </th>
+
                     </tr>
+
                   </thead>
 
                   <tbody>
-                    {previewData.preview
-                      ?.slice(0, 50)
-                      .map(
-                        (
-                          item: any,
-                          index: number
-                        ) => (
-                          <tr
-                            key={index}
-                          >
-                            <td className="p-2 border">
-                              {item.tagNo}
-                            </td>
 
-                            <td className="p-2 border">
-                              {item.name}
-                            </td>
+                    {previewData.preview?.map(
+                      (
+                        item: any,
+                        index: number
+                      ) => (
+                        <tr key={index}>
 
-                            <td className="p-2 border">
-                              <span
-                                className={
-                                  item.action ===
-                                  "CREATE"
-                                    ? "text-green-600 font-bold"
-                                    : item.action ===
-                                      "UPDATE"
-                                    ? "text-blue-600 font-bold"
-                                    : "text-red-600 font-bold"
-                                }
-                              >
-                                {
-                                  item.action
-                                }
-                              </span>
-                            </td>
+                          <td className="p-3 border">
+                            {item.tagNo}
+                          </td>
 
-                            <td className="p-2 border">
-                              {item.currentPrice ??
-                                "-"}
-                            </td>
+                          <td className="p-3 border font-medium">
+                            {item.designNo}
+                          </td>
 
-                            <td className="p-2 border">
-                              {item.newPrice ??
-                                "-"}
-                            </td>
-                          </tr>
-                        )
-                      )}
+                          <td className="p-3 border">
+                            {item.category}
+                          </td>
+
+                          <td className="p-3 border">
+                            {item.name}
+                          </td>
+
+                          <td className="p-3 border">
+                            {item.metalType}
+                          </td>
+
+                          <td className="p-3 border">
+                            {item.purity}
+                          </td>
+
+                          <td className="p-3 border">
+                            {item.grossWeight}
+                          </td>
+
+                          <td className="p-3 border">
+                            {item.netWeight}
+                          </td>
+
+                          <td className="p-3 border">
+                            {item.totalStonePcs}
+                          </td>
+
+                          <td className="p-3 border">
+                            {item.totalStoneWeight}
+                          </td>
+
+                          <td className="p-3 border">
+                            {item.totalStoneMrp}
+                          </td>
+
+                          <td className="p-3 border">
+                            {item.stones}
+                          </td>
+
+                        </tr>
+                      )
+                    )}
+
                   </tbody>
+
                 </table>
+
               </div>
             </div>
           )}
@@ -557,15 +605,139 @@ export default function ImportProductsPage() {
         )}
 
         <div className="mt-10">
-          <h2 className="font-bold mb-3">
-            CSV Format
+
+          <h2 className="font-bold text-xl mb-4">
+            Jewellery CSV Format
           </h2>
 
-          <pre className="bg-gray-100 p-4 rounded-lg text-sm overflow-auto">
-{`TagNo,DesignNo,name,description,price,stockQty,category,imageUrl
-PRD001,DES001,iPhone 16,Apple Smartphone,79999,50,Electronics,/uploads/iphone.jpg
-PRD002,DES002,Gaming Mouse,RGB Mouse,1999,100,Accessories,/uploads/mouse.jpg`}
-          </pre>
+          <div className="bg-amber-50 border border-amber-200 rounded-xl p-5">
+
+            <div className="space-y-2 text-sm">
+
+              <p>
+                ✅ Item No → Tag No
+              </p>
+
+              <p>
+                ✅ Design No imported automatically
+              </p>
+
+              <p>
+                ✅ Category created from Design
+              </p>
+
+              <p>
+                ✅ Gold 22K → Metal Type + Purity
+              </p>
+
+              <p>
+                ✅ Stone details imported automatically
+              </p>
+
+              <p>
+                ✅ Existing Tag No = Update Product
+              </p>
+
+              <p>
+                ✅ New Tag No = Create Product
+              </p>
+
+              <p>
+                ✅ Image URL optional
+              </p>
+
+            </div>
+
+            <div className="mt-5 overflow-auto">
+
+              <table className="w-full border text-xs">
+
+                <thead className="bg-gray-100">
+
+                  <tr>
+                    <th className="border p-2">
+                      Item No
+                    </th>
+
+                    <th className="border p-2">
+                      Design
+                    </th>
+
+                    <th className="border p-2">
+                      Metal
+                    </th>
+
+                    <th className="border p-2">
+                      Gross Wt
+                    </th>
+
+                    <th className="border p-2">
+                      Net Wt
+                    </th>
+
+                    <th className="border p-2">
+                      Stone
+                    </th>
+
+                    <th className="border p-2">
+                      Image Url
+                    </th>
+                  </tr>
+
+                </thead>
+
+                <tbody>
+
+                  <tr>
+
+                    <td className="border p-2">
+                      EAR261658659247
+                    </td>
+
+                    <td className="border p-2">
+                      EARRING
+                    </td>
+
+                    <td className="border p-2">
+                      Gold 22K
+                    </td>
+
+                    <td className="border p-2">
+                      0.83
+                    </td>
+
+                    <td className="border p-2">
+                      0.77
+                    </td>
+
+                    <td className="border p-2">
+                      RND / SMALL / 30
+                    </td>
+
+                    <td className="border p-2">
+                      /uploads/ear-ring.jpg
+                    </td>
+
+                  </tr>
+
+                </tbody>
+
+              </table>
+
+            </div>
+
+            <div className="mt-4 text-xs text-gray-600">
+
+              Example Design No row:
+
+              <div className="mt-1 font-mono">
+                E-17981
+              </div>
+
+            </div>
+
+          </div>
+
         </div>
       </div>
     </div>
