@@ -183,7 +183,7 @@ export default async function HomePage() {
             ) => (
               <Link
                 key={category.id}
-                href={`/products?category=${category.name}`}
+                href={`/products?category=${category.name}`} scroll={false}
                 className="
                   bg-white
                   border

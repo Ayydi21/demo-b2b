@@ -48,6 +48,51 @@ export default function CategorySidebar() {
     loadCategories();
   }, []);
 
+  useEffect(() => {
+    const savedScroll =
+      sessionStorage.getItem(
+        "productsScroll"
+      );
+
+    if (savedScroll) {
+      setTimeout(() => {
+        window.scrollTo({
+          top: Number(savedScroll),
+          behavior: "instant" as ScrollBehavior,
+        });
+      }, 50);
+    }
+  }, [selectedCategory]);
+
+  const navigateToCategory = (
+    categoryName?: string
+  ) => {
+    sessionStorage.setItem(
+      "productsScroll",
+      String(window.scrollY)
+    );
+
+    if (!categoryName) {
+      router.replace(
+        "/products",
+        {
+          scroll: false,
+        }
+      );
+
+      return;
+    }
+
+    router.push(
+      `/products?category=${encodeURIComponent(
+        categoryName
+      )}`,
+      {
+        scroll: false,
+      }
+    );
+  };
+
   return (
     <div className="bg-white rounded-xl shadow p-5">
       <h2 className="font-bold mb-4">
@@ -55,9 +100,10 @@ export default function CategorySidebar() {
       </h2>
 
       <ul className="space-y-3">
+
         <li
           onClick={() =>
-            router.push("/products")
+            navigateToCategory()
           }
           className={`cursor-pointer px-2 py-1 rounded ${
             !selectedCategory
@@ -68,26 +114,27 @@ export default function CategorySidebar() {
           All Products
         </li>
 
-        {categories.map((category) => (
-          <li
-            key={category.id}
-            onClick={() =>
-              router.push(
-                `/products?category=${encodeURIComponent(
+        {categories.map(
+          (category) => (
+            <li
+              key={category.id}
+              onClick={() =>
+                navigateToCategory(
                   category.name
-                )}`
-              )
-            }
-            className={`cursor-pointer px-2 py-1 rounded ${
-              selectedCategory ===
-              category.name
-                ? "bg-blue-100 text-blue-700 font-bold"
-                : "hover:text-blue-600"
-            }`}
-          >
-            {category.name}
-          </li>
-        ))}
+                )
+              }
+              className={`cursor-pointer px-2 py-1 rounded ${
+                selectedCategory ===
+                category.name
+                  ? "bg-blue-100 text-blue-700 font-bold"
+                  : "hover:text-blue-600"
+              }`}
+            >
+              {category.name}
+            </li>
+          )
+        )}
+
       </ul>
     </div>
   );
