@@ -28,6 +28,8 @@ export default function EditProfilePage() {
 
       phone: "",
 
+      alternatePhone: "",
+
       companyName: "",
 
       gstNumber: "",
@@ -62,6 +64,9 @@ export default function EditProfilePage() {
 
         phone:
           data.phone || "",
+
+        alternatePhone:
+          data.alternatePhone || "",
 
         companyName:
           data.companyName ||
@@ -196,6 +201,19 @@ export default function EditProfilePage() {
             })
           }
         />
+
+        <input
+          className="border p-3 w-full rounded"
+          placeholder="Alternate Phone Number"  
+          value={form.alternatePhone}
+          onChange={(e) =>
+            setForm({
+              ...form,
+              alternatePhone:
+                e.target.value,
+            })
+          }
+        /> 
 
         <input
           className="border p-3 w-full rounded"

@@ -144,6 +144,10 @@ model User {
 
   phone String @unique
 
+  alternatePhone String?
+
+  companyLogo String?
+
   passwordHash String
 
   firstName String
@@ -174,6 +178,8 @@ model User {
   emailOtpExpiry DateTime?
 
   addresses Address[]
+
+  googleMapUrl String?
 
   orders Order[]
 

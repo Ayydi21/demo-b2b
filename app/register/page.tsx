@@ -35,6 +35,8 @@ export default function Register() {
 
       phone: "",
 
+      alternatePhone: "",
+
       password: "",
     });
 
@@ -237,6 +239,20 @@ export default function Register() {
           setForm({
             ...form,
             phone:
+              e.target.value,
+          })
+        }
+      />
+
+      <input
+        name="alternatePhone"
+        placeholder="Alternative Mobile Number"
+        className="border p-3 w-full mb-3 rounded"
+        value={form.alternatePhone}
+        onChange={(e) =>
+          setForm({
+            ...form,
+            alternatePhone:
               e.target.value,
           })
         }

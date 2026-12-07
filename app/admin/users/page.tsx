@@ -133,43 +133,70 @@ export default async function AdminUsersPage() {
               {/* User Info */}
 
               <div className="flex-1">
-                <div className="flex items-center gap-4">
-                  <div
-                    className={`w-14 h-14 rounded-full flex items-center justify-center text-xl font-bold
-                    ${
-                      user.status === "APPROVED"
-                        ? "bg-green-100 text-green-700"
-                        : user.status === "PENDING"
-                        ? "bg-orange-100 text-orange-700"
-                        : "bg-red-100 text-red-700"
-                    }`}
-                  >
+                
+                <div className="grid md:grid-cols-2 gap-8 items-start">
 
-                    {user.firstName
-                      ?.charAt(0)}
-                  </div>
+                  {/* LEFT SIDE */}
 
                   <div>
-                    <h2 className="text-xl font-bold">
-                      {
-                        user.firstName
-                      }{" "}
-                      {
-                        user.lastName
-                      }
-                    </h2>
 
-                    <p className="text-gray-500">
-                      {user.email}
-                    </p>
+                    <div className=" items-center gap-4">
 
-                    <p className="text-gray-500">
-                      {user.phone}
-                    </p>
-                  </div>
-                </div>
+                      <div className="items-center gap-4 mb-4">
+                        {user.companyLogo ? (
+                          <img
+                            src={user.companyLogo}
+                            alt={user.companyName || user.firstName}
+                            className="w-50 h-50 rounded-full object-cover border"
+                          />
+                        ) : (
+                          <div
+                            className={`w-50 h-50 rounded-full flex items-center justify-center text-xl font-bold
+                            ${
+                              user.status === "APPROVED"
+                                ? "bg-green-100 text-green-700"
+                                : user.status === "PENDING"
+                                ? "bg-orange-100 text-orange-700"
+                                : "bg-red-100 text-red-700"
+                            }`}
+                          >
+                            {user.firstName?.charAt(0)}
+                          </div>
+                        )}
+                      </div>
 
-                <div className="flex flex-wrap gap-2 mt-5">
+                      <div>
+
+                        <h2 className="text-2xl font-bold">
+                          {user.firstName} {user.lastName}
+                        </h2>
+
+                        <p className="text-gray-500">
+                          {user.email}
+                        </p>
+
+                        <p className="text-gray-600">
+                          📞 {user.phone}
+                        </p>
+
+                        {user.alternatePhone && (
+                          <p className="text-gray-600">
+                            📞 Alt: {user.alternatePhone}
+                          </p>
+                        )}
+
+                        {user.gstNumber && (
+                          <p className="text-gray-500">
+                            GST: {user.gstNumber}
+                          </p>
+                        )}
+
+                      </div>
+
+                      
+
+                    </div>
+                    <div className="flex flex-wrap gap-2 mt-5">
                   <span
                     className={
                       user.role ===
@@ -221,7 +248,7 @@ export default async function AdminUsersPage() {
                       🏠 Addresses:
                     </span>{" "}
                     {user.addresses.length}
-                  </div>
+                  </div>                 
 
                   <div>
                     <span className="font-semibold">
@@ -232,6 +259,68 @@ export default async function AdminUsersPage() {
                     ).toLocaleDateString()}
                   </div>
                 </div>
+
+                  </div>
+
+                  {/* RIGHT SIDE */}
+
+                  <div>
+
+                    {user.addresses?.length > 0 && (
+                      <div className="bg-gray-50 rounded-xl p-4">
+
+                        <h3 className="text-lg font-semibold mb-3">
+                          🏢 Business Address
+                        </h3>
+
+                        <p>
+                          {user.addresses[0].addressLine1}
+                        </p>
+
+                        {user.addresses[0].addressLine2 && (
+                          <p>
+                            {user.addresses[0].addressLine2}
+                          </p>
+                        )}
+
+                        <p>
+                          {user.addresses[0].city},{" "}
+                          {user.addresses[0].state}
+                        </p>
+
+                        <p>
+                          {user.addresses[0].postalCode}
+                        </p>
+
+                        <p>
+                          {user.addresses[0].country}
+                        </p>
+
+                        <iframe
+                          src={`https://www.google.com/maps?q=${encodeURIComponent(
+                            [
+                              user.addresses[0].addressLine1,
+                              user.addresses[0].addressLine2,
+                              user.addresses[0].city,
+                              user.addresses[0].state,
+                              user.addresses[0].postalCode,
+                              user.addresses[0].country,
+                            ]
+                              .filter(Boolean)
+                              .join(", ")
+                          )}&output=embed`}
+                          className="w-full h-56 rounded-lg border mt-4"
+                          loading="lazy"
+                        />
+
+                      </div>
+                    )}
+
+                  </div>
+
+                </div>
+
+                
               </div>
 
               {/* Actions */}

@@ -299,6 +299,16 @@ Thank you.`
             {user.phone}
           </div>
 
+          {user.alternatePhone && (
+            <div>
+              <strong>
+                Alternative Phone:
+              </strong>{" "}
+              {user.alternatePhone}
+            </div>
+          )}
+          
+
           <div>
             <strong>Active:</strong>{" "}
             {user.isActive
@@ -396,6 +406,206 @@ Thank you.`
           }
           className="w-full border p-3 rounded"
           placeholder="Phone"
+        />
+
+        <input
+          value={
+            user.alternatePhone || ""
+          }
+          onChange={(e) =>
+            setUser({
+              ...user,
+              alternatePhone:
+                e.target.value,
+            })
+          }
+          className="w-full border p-3 rounded"
+          placeholder="Alternative Phone"
+        />
+
+        <div className="space-y-2">
+
+        <label className="font-medium">
+          Company Logo
+        </label>
+
+        <input
+          type="file"
+          accept="image/*"
+          onChange={async (e) => {
+            const selectedFile =
+              e.target.files?.[0];
+
+            if (!selectedFile) return;
+
+            const formData =
+              new FormData();
+
+            formData.append(
+              "file",
+              selectedFile
+            );
+
+            const response =
+              await fetch(
+                "/api/upload/company-logo",
+                {
+                  method: "POST",
+                  body: formData,
+                }
+              );
+
+            const data =
+              await response.json();
+
+            if (data.url) {
+              setUser({
+                ...user,
+                companyLogo:
+                  data.url,
+              });
+            }
+          }}
+          className="w-full border p-3 rounded"
+        />
+
+        {user.companyLogo && (
+          <img
+            src={user.companyLogo}
+            alt="Company Logo"
+            className="w-24 h-24 object-cover rounded-lg border"
+          />
+        )}
+
+      </div>
+
+
+      <input
+        value={user.gstNumber || ""}
+        onChange={(e) =>
+          setUser({
+            ...user,
+            gstNumber:
+              e.target.value,
+          })
+        }
+        className="w-full border p-3 rounded"
+        placeholder="GST Number"
+      />
+
+
+        <input
+          value={
+            user.addresses?.[0]?.addressLine1 || ""
+          }
+          onChange={(e) =>
+            setUser({
+              ...user,
+              addresses: [
+                {
+                  ...(user.addresses?.[0] || {}),
+                  addressLine1: e.target.value,
+                },
+              ],
+            })
+          }
+          className="w-full border p-3 rounded"
+          placeholder="Address Line 1"
+        />
+
+        <input
+          value={
+            user.addresses?.[0]?.addressLine2 || ""
+          }
+          onChange={(e) =>
+            setUser({
+              ...user,
+              addresses: [
+                {
+                  ...(user.addresses?.[0] || {}),
+                  addressLine2: e.target.value,
+                },
+              ],
+            })
+          }
+          className="w-full border p-3 rounded"
+          placeholder="Address Line 2"
+        />
+
+        <input
+          value={
+            user.addresses?.[0]?.city || ""
+          }
+          onChange={(e) =>
+            setUser({
+              ...user,
+              addresses: [
+                {
+                  ...(user.addresses?.[0] || {}),
+                  city: e.target.value,
+                },
+              ],
+            })
+          }
+          className="w-full border p-3 rounded"
+          placeholder="City"
+        />
+
+        <input
+          value={
+            user.addresses?.[0]?.state || ""
+          }
+          onChange={(e) =>
+            setUser({
+              ...user,
+              addresses: [
+                {
+                  ...(user.addresses?.[0] || {}),
+                  state: e.target.value,
+                },
+              ],
+            })
+          }
+          className="w-full border p-3 rounded"
+          placeholder="State"
+        />
+
+        <input
+          value={
+            user.addresses?.[0]?.postalCode || ""
+          }
+          onChange={(e) =>
+            setUser({
+              ...user,
+              addresses: [
+                {
+                  ...(user.addresses?.[0] || {}),
+                  postalCode: e.target.value,
+                },
+              ],
+            })
+          }
+          className="w-full border p-3 rounded"
+          placeholder="Postal Code"
+        />
+
+        <input
+          value={
+            user.addresses?.[0]?.country || ""
+          }
+          onChange={(e) =>
+            setUser({
+              ...user,
+              addresses: [
+                {
+                  ...(user.addresses?.[0] || {}),
+                  country: e.target.value,
+                },
+              ],
+            })
+          }
+          className="w-full border p-3 rounded"
+          placeholder="Country"
         />
 
         <select

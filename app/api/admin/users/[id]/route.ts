@@ -25,6 +25,9 @@ export async function GET(
       where: {
         id,
       },
+      include: {
+        addresses: true,
+      },
     });
 
   return NextResponse.json(
@@ -83,6 +86,18 @@ export async function PUT(
           phone:
             body.phone,
 
+          alternatePhone:
+            body.alternatePhone,
+
+          companyLogo:
+            body.companyLogo,
+
+          gstNumber:
+            body.gstNumber,
+
+          googleMapUrl:
+            body.googleMapUrl,
+
           role:
             body.role,
 
@@ -93,7 +108,76 @@ export async function PUT(
             body.isActive,
         },
       });
+    
+    if (body.addresses?.[0]) {
+      const address =
+        body.addresses[0];
 
+      const existingAddress =
+        await prisma.address.findFirst({
+          where: {
+            userId: id,
+          },
+        });
+
+      if (existingAddress) {
+        await prisma.address.update({
+          where: {
+            id: existingAddress.id,
+          },
+          data: {
+            addressLine1:
+              address.addressLine1,
+
+            addressLine2:
+              address.addressLine2,
+
+            city:
+              address.city,
+
+            state:
+              address.state,
+
+            postalCode:
+              address.postalCode,
+
+            country:
+              address.country,
+          },
+        });
+      } else {
+        await prisma.address.create({
+          data: {
+            userId: id,
+
+            fullName:
+              `${body.firstName} ${body.lastName}`,
+
+            phone:
+              body.phone,
+
+            addressLine1:
+              address.addressLine1,
+
+            addressLine2:
+              address.addressLine2,
+
+            city:
+              address.city,
+
+            state:
+              address.state,
+
+            postalCode:
+              address.postalCode,
+
+            country:
+              address.country,
+          },
+        });
+      }
+    }
+    
     return NextResponse.json(
       user
     );

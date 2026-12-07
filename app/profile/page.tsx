@@ -52,9 +52,17 @@ export default async function ProfilePage() {
 
       <div className="bg-white rounded-xl shadow p-8 mb-8">
         <div className="flex items-center gap-6">
-          <div className="w-24 h-24 rounded-full bg-blue-600 text-white flex items-center justify-center text-4xl font-bold">
-            {user.firstName[0]}
-          </div>
+          {user.companyLogo ? (
+            <img
+              src={user.companyLogo}
+              alt="Company Logo"
+              className="w-24 h-24 rounded-full object-cover border"
+            />
+          ) : (
+            <div className="w-24 h-24 rounded-full bg-blue-600 text-white flex items-center justify-center text-4xl font-bold">
+              {user.firstName[0]}
+            </div>
+          )}
 
           <div>
             <h2 className="text-3xl font-bold">
@@ -69,6 +77,12 @@ export default async function ProfilePage() {
             <p className="text-gray-600">
               {user.phone}
             </p>
+
+            {user.alternatePhone && (
+              <p className="text-gray-600">
+                {user.alternatePhone}
+              </p>
+            )}
 
             {user.companyName && (
               <p className="text-gray-600">

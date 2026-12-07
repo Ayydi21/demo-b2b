@@ -83,7 +83,7 @@ export default function Navbar() {
             }
             className="text-2xl font-bold"
           >
-            Kochar B2B
+            RAJKOS Jewels LLP
           </Link>
 
           {/* Mobile Menu Button */}
