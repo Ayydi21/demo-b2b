@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build --webpack",
+    "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "postinstall": "prisma generate"
@@ -19,7 +19,7 @@
     "nextjs-toploader": "^3.9.17",
     "nodemailer": "^7.0.13",
     "pdf-lib": "^1.17.1",
-    "pdfkit": "^0.13.0",
+    "pdfkit": "0.13.0",
     "prisma": "^6.16.2",
     "razorpay": "^2.9.8",
     "react": "19.3.0",
