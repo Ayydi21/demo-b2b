@@ -102,7 +102,7 @@ export async function GET() {
       .fillColor("white")
       .fontSize(28)
       .text(
-        "Kochar JEWELLERY",
+        "RAJKOS Jewels LLP",
         40,
         35
       );
@@ -365,7 +365,7 @@ export async function GET() {
         "#666666"
       )
       .text(
-        "Generated from Kochar Jewellery B2B Portal",
+        "Generated from RAJKOS Jewels LLP B2B Portal",
         {
           align:
             "center",

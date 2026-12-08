@@ -7,8 +7,9 @@ import { authOptions } from "@/app/api/auth/[...nextauth]/authOptions";
 import { prisma } from "@/src/lib/prisma";
 
 import { transporter } from "@/src/lib/mail";
+import { generateEnquiryPdf } from "@/src/lib/generateEnquiryPdf";
 
-
+import { generateEnquiryCataloguePdf } from "@/src/lib/generateEnquiryCataloguePdf";
 
 export async function POST(
   request: Request
@@ -105,7 +106,7 @@ export async function POST(
                   item.imageUrl
                     ? `
                     <img
-                      src="${item.imageUrl}"
+                      src="${process.env.NEXTAUTH_URL}${item.imageUrl}"
                       width="80"
                       height="80"
                       style="
@@ -245,14 +246,23 @@ export async function POST(
       </div>
     `;
 
-    transporter
-      .sendMail({
+    console.log(
+      JSON.stringify(items, null, 2)
+    );
+    const pdfBuffer =
+      await generateEnquiryCataloguePdf(
+        enquiry,
+        user,
+        items
+      );
+
+    try {
+      await transporter.sendMail({
         from:
           process.env.SMTP_USER,
 
         to:
-          process.env
-            .SHOP_OWNER_EMAIL,
+          process.env.SHOP_OWNER_EMAIL,
 
         subject:
           `New Jewellery Enquiry #${enquiry.id.slice(
@@ -261,18 +271,26 @@ export async function POST(
           )}`,
 
         html,
-      })
-      .then(() => {
-        console.log(
-          "ENQUIRY EMAIL SENT"
-        );
-      })
-      .catch((err) => {
-        console.error(
-          "ENQUIRY EMAIL FAILED:",
-          err
-        );
+
+        attachments: [
+          {
+            filename:
+              `Enquiry-${enquiry.id}.pdf`,
+            content:
+              pdfBuffer,
+          },
+        ],
       });
+
+      console.log(
+        "ENQUIRY EMAIL SENT"
+      );
+    } catch (err) {
+      console.error(
+        "ENQUIRY EMAIL FAILED:",
+        err
+      );
+    }
 
     return NextResponse.json({
       success: true,

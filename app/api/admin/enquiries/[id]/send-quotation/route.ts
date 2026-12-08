@@ -8,7 +8,7 @@ import { getServerSession } from "next-auth";
 
 import { authOptions } from "@/app/api/auth/[...nextauth]/authOptions";
 
-import PDFDocument from "pdfkit";
+import { generateQuotationCataloguePdf } from "@/src/lib/generateQuotationCataloguePdf";
 
 
 
@@ -98,104 +98,16 @@ export async function POST(
         },
       });
 
-    const doc =
-      new PDFDocument({
-        margin: 50,
-      });
-
-    const buffers: Buffer[] =
-      [];
-
-    doc.on(
-        "data",
-        (chunk: Buffer) =>
-            buffers.push(chunk)
-    );
-
-    const pdfPromise =
-      new Promise<Buffer>(
-        (resolve) => {
-          doc.on(
-            "end",
-            () =>
-              resolve(
-                Buffer.concat(
-                  buffers
-                )
-              )
-          );
-        }
-      );
-
-    doc
-      .fontSize(24)
-      .text(
-        "QUOTATION",
-        {
-          align: "center",
-        }
-      );
-
-    doc.moveDown();
-
-    doc.text(
-      `Quotation Number: ${quotation.quotationNumber}`
-    );
-
-    doc.text(
-      `Date: ${new Date().toLocaleDateString()}`
-    );
-
-    doc.moveDown();
-
-    doc.text(
-      `Dealer: ${enquiry.user.firstName} ${enquiry.user.lastName}`
-    );
-
-    doc.text(
-      `Email: ${enquiry.user.email}`
-    );
-
-    doc.text(
-      `Phone: ${enquiry.user.phone}`
-    );
-
-    doc.moveDown();
-
-    doc.text(
-      "Products"
-    );
-
-    doc.moveDown();
-
-    enquiry.items.forEach(
-      (item) => {
-        doc.text(
-          `${item.product.name} | Qty: ${item.quantity}`
-        );
-      }
-    );
-
-    doc.moveDown();
-
-    doc.text(
-      `Grand Total: ₹${Number(
-        grandTotal
-      ).toFixed(2)}`
-    );
-
-    if (notes) {
-      doc.moveDown();
-
-      doc.text(
-        `Notes: ${notes}`
-      );
-    }
-
-    doc.end();
-
     const pdfBuffer =
-      await pdfPromise;
+      await generateQuotationCataloguePdf(
+        quotation,
+        enquiry.user,
+        enquiry.items,
+        grandTotal,
+        notes
+      );
+
+    
 
     await transporter.sendMail({
       from:

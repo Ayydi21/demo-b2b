@@ -25,7 +25,7 @@ export default function Hero() {
           </div>
 
           <h1 className="text-5xl lg:text-6xl font-bold leading-tight">
-            Kochar Jewellery
+            RAJKOS Jewels LLP
           </h1>
 
           <p className="mt-6 text-xl lg:text-2xl text-gray-100">

@@ -59,7 +59,7 @@ export default function PageLoader() {
         </div>
 
         <h2 className="mt-5 text-xl font-bold">
-          Kochar Jewellery
+          RAJKOS Jewels LLP
         </h2>
 
         <p className="text-gray-500 mt-2">

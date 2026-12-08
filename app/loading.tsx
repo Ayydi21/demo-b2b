@@ -43,7 +43,7 @@ export default function Loading() {
         </div>
 
         <h2 className="mt-6 text-xl font-bold text-slate-800">
-          Kochar Jewellery
+          RAJKOS Jewels LLP
         </h2>
 
         <p className="mt-2 text-gray-500">
