@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
+import path from "path";
 
 import axios from "axios";
 
@@ -69,6 +70,15 @@ export async function GET() {
         size: "A4",
         margin: 40,
       });
+
+    const fontPath = path.join(
+      process.cwd(),
+      "public",
+      "fonts",
+      "NotoSans-Regular.ttf"
+    );
+
+    doc.font(fontPath);
 
     const buffers: Buffer[] =
       [];

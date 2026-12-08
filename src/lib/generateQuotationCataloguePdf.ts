@@ -15,6 +15,15 @@ export async function generateQuotationCataloguePdf(
     margin: 40,
   });
 
+  const fontPath = path.join(
+    process.cwd(),
+    "public",
+    "fonts",
+    "NotoSans-Regular.ttf"
+  );
+
+  doc.font(fontPath);
+
   const buffers: Buffer[] = [];
 
   doc.on("data", (chunk) => {

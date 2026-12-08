@@ -1,4 +1,4 @@
-
+import path from "path";
 export async function generateEnquiryPdf(
   enquiry: any,
   user: any,
@@ -13,7 +13,17 @@ export async function generateEnquiryPdf(
           margin: 40,
         });
 
+      const fontPath = path.join(
+        process.cwd(),
+        "public",
+        "fonts",
+        "NotoSans-Regular.ttf"
+      );
+
+      doc.font(fontPath);
+
       const chunks: Buffer[] = [];
+      
 
       doc.on("data", (chunk) =>
         chunks.push(chunk)
