@@ -69,7 +69,9 @@ export async function GET() {
       new PDFDocument({
         size: "A4",
         margin: 40,
+        autoFirstPage: false,
       });
+    doc.addPage();
 
     const fontPath = path.join(
       process.cwd(),
@@ -78,7 +80,13 @@ export async function GET() {
       "NotoSans-Regular.ttf"
     );
 
-    doc.font(fontPath);
+    doc.registerFont(
+      "NotoSans",
+      fontPath
+    );
+
+    doc.font("NotoSans");
+
 
     const buffers: Buffer[] =
       [];

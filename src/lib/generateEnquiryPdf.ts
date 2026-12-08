@@ -8,10 +8,13 @@ export async function generateEnquiryPdf(
     (await import("pdfkit")).default;
   return new Promise<Buffer>(
     (resolve, reject) => {
-      const doc =
-        new PDFDocument({
+      const doc = new PDFDocument({
+          size: "A4",
           margin: 40,
+          autoFirstPage: false,
         });
+
+        doc.addPage();
 
       const fontPath = path.join(
         process.cwd(),
@@ -20,7 +23,12 @@ export async function generateEnquiryPdf(
         "NotoSans-Regular.ttf"
       );
 
-      doc.font(fontPath);
+      doc.registerFont(
+        "NotoSans",
+        fontPath
+      );
+
+      doc.font("NotoSans");
 
       const chunks: Buffer[] = [];
       
