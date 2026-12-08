@@ -1,4 +1,3 @@
-import PDFDocument from "pdfkit";
 import fs from "fs";
 import path from "path";
 
@@ -9,6 +8,8 @@ export async function generateQuotationCataloguePdf(
   grandTotal: number,
   notes?: string
 ): Promise<Buffer> {
+  const PDFDocument =
+    (await import("pdfkit")).default;
   const doc = new PDFDocument({
     size: "A4",
     margin: 40,

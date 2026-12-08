@@ -1,4 +1,3 @@
-const PDFDocument = require("pdfkit");
 import fs from "fs";
 import path from "path";
 
@@ -7,6 +6,8 @@ export async function generateEnquiryCataloguePdf(
   user: any,
   items: any[]
 ): Promise<Buffer> {
+  const PDFDocument =
+    (await import("pdfkit")).default;
   const doc = new PDFDocument({
     size: "A4",
     margin: 40,

@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 
-import PDFDocument from "pdfkit";
 import axios from "axios";
 
 import { authOptions } from "@/app/api/auth/[...nextauth]/authOptions";
@@ -61,6 +60,9 @@ export async function GET() {
         }
       );
     }
+
+    const PDFDocument =
+    (await import("pdfkit")).default;
 
     const doc =
       new PDFDocument({

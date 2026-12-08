@@ -1,10 +1,11 @@
-import PDFDocument from "pdfkit";
 
 export async function generateEnquiryPdf(
   enquiry: any,
   user: any,
   items: any[]
 ) {
+  const PDFDocument =
+    (await import("pdfkit")).default;
   return new Promise<Buffer>(
     (resolve, reject) => {
       const doc =
