@@ -40,7 +40,11 @@ export default async function CreateQuotationPage({
       },
 
       include: {
-        user: true,
+        user: {
+          include: {
+            addresses: true,
+          },
+        },
 
         items: {
           include: {
@@ -95,85 +99,116 @@ export default async function CreateQuotationPage({
           Dealer Information
         </h2>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid md:grid-cols-2 gap-8">
+
+          {/* LEFT */}
 
           <div>
+
+            {enquiry.user.companyLogo && (
+              <img
+                src={enquiry.user.companyLogo}
+                alt="Company Logo"
+                className="w-24 h-24 object-cover rounded-xl border mb-4"
+              />
+            )}
+
             <p>
-              <strong>
-                Name:
-              </strong>{" "}
-              {
-                enquiry.user
-                  .firstName
-              }{" "}
-              {
-                enquiry.user
-                  .lastName
-              }
+              <strong>Name:</strong>{" "}
+              {enquiry.user.firstName} {enquiry.user.lastName}
             </p>
 
             <p>
-              <strong>
-                Company:
-              </strong>{" "}
-              {enquiry.user
-                .companyName ||
-                "-"}
+              <strong>Company:</strong>{" "}
+              {enquiry.user.companyName || "-"}
             </p>
 
             <p>
-              <strong>
-                GST:
-              </strong>{" "}
-              {enquiry.user
-                .gstNumber ||
-                "-"}
+              <strong>GST:</strong>{" "}
+              {enquiry.user.gstNumber || "-"}
             </p>
+
             <p>
-                <strong>Status:</strong>{" "}
-                {enquiry.status}
+              <strong>Email:</strong>{" "}
+              {enquiry.user.email}
             </p>
-          </div>          
+
+            <p>
+              <strong>Phone:</strong>{" "}
+              {enquiry.user.phone}
+            </p>
+
+            {enquiry.user.alternatePhone && (
+              <p>
+                <strong>Alt Phone:</strong>{" "}
+                {enquiry.user.alternatePhone}
+              </p>
+            )}
+
+            <p>
+              <strong>Status:</strong>{" "}
+              {enquiry.status}
+            </p>
+
+          </div>
+
+          {/* RIGHT */}
 
           <div>
-            <p>
-              <strong>
-                Email:
-              </strong>{" "}
-              {
-                enquiry.user
-                  .email
-              }
-            </p>
 
-            <p>
-              <strong>
-                Phone:
-              </strong>{" "}
-              {
-                enquiry.user
-                  .phone
-              }
-            </p>
+            {enquiry.user.addresses?.[0] && (
+              <div className="bg-gray-50 rounded-xl p-4">
 
-            <p>
-              <strong>
-                Location:
-              </strong>{" "}
-              {
-                enquiry.user.city
-              }
-              {enquiry.user.city &&
-              enquiry.user.state
-                ? ", "
-                : ""}
-              {
-                enquiry.user
-                  .state
-              }
-            </p>
+                <h3 className="font-semibold mb-2">
+                  Business Address
+                </h3>
 
-            
+                <p>
+                  {enquiry.user.addresses[0].addressLine1}
+                </p>
+
+                {enquiry.user.addresses[0].addressLine2 && (
+                  <p>
+                    {enquiry.user.addresses[0].addressLine2}
+                  </p>
+                )}
+
+                <p>
+                  {enquiry.user.addresses[0].city},{" "}
+                  {enquiry.user.addresses[0].state}
+                </p>
+
+                <p>
+                  {enquiry.user.addresses[0].postalCode}
+                </p>
+
+                <p>
+                  {enquiry.user.addresses[0].country}
+                </p>
+
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                    [
+                      enquiry.user.addresses[0].addressLine1,
+                      enquiry.user.addresses[0].addressLine2,
+                      enquiry.user.addresses[0].city,
+                      enquiry.user.addresses[0].state,
+                      enquiry.user.addresses[0].postalCode,
+                      enquiry.user.addresses[0].country,
+                    ]
+                      .filter(Boolean)
+                      .join(", ")
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block mt-3 text-blue-600 underline"
+                >
+                  📍 Open Google Maps
+                </a>
+
+              </div>
+            )}
+
           </div>
 
         </div>
@@ -205,9 +240,29 @@ export default async function CreateQuotationPage({
                 </th>
 
                 <th className="p-3 border text-left">
-                  Gross Weight
+                  Tag No
                 </th>
 
+
+                <th className="p-3 border text-left">
+                  Design No
+                </th>
+
+                <th className="p-3 border text-left">
+                  Gross Wt
+                </th>
+
+                <th className="p-3 border text-left">
+                  Net Wt
+                </th>
+
+                <th className="p-3 border text-left">
+                  Stone Wt
+                </th>
+
+                <th className="p-3 border text-left">
+                  Stone PCS
+                </th>
 
                 <th className="p-3 border text-left">
                   Metal
@@ -265,8 +320,29 @@ export default async function CreateQuotationPage({
                     </td>
 
                     <td className="p-3 border">
+                      {item.product.tagNo}
+                    </td>
+
+                    <td className="p-3 border">
+                      {item.product.designNo}
+                    </td>
+
+                    <td className="p-3 border">
                       {item.product.grossWeight} g
                     </td>
+
+                    <td className="p-3 border">
+                      {item.product.netWeight} g
+                    </td>
+
+                    <td className="p-3 border">
+                      {item.product.totalStoneWeight} g
+                    </td>
+
+                    <td className="p-3 border">
+                      {item.product.totalStonePcs}
+                    </td>           
+                    
 
                     <td className="p-3 border">
                       {
@@ -347,6 +423,57 @@ export default async function CreateQuotationPage({
                 </span>
                 </div>
 
+            </div>
+
+            <div className="flex justify-between">
+              <span>Gross Weight</span>
+
+              <span>
+                {enquiry.items
+                  .reduce(
+                    (sum, item) =>
+                      sum +
+                      Number(
+                        item.product.grossWeight || 0
+                      ),
+                    0
+                  )
+                  .toFixed(3)} g
+              </span>
+            </div>
+
+            <div className="flex justify-between">
+              <span>Net Weight</span>
+
+              <span>
+                {enquiry.items
+                  .reduce(
+                    (sum, item) =>
+                      sum +
+                      Number(
+                        item.product.netWeight || 0
+                      ),
+                    0
+                  )
+                  .toFixed(3)} g
+              </span>
+            </div>
+
+            <div className="flex justify-between">
+              <span>Stone Weight</span>
+
+              <span>
+                {enquiry.items
+                  .reduce(
+                    (sum, item) =>
+                      sum +
+                      Number(
+                        item.product.totalStoneWeight || 0
+                      ),
+                    0
+                  )
+                  .toFixed(3)} g
+              </span>
             </div>
 
         </div>

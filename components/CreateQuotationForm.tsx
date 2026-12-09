@@ -94,14 +94,19 @@ export default function CreateQuotationForm({
 
       <input
         type="number"
-        value={grandTotal}
+        value={
+          grandTotal === 0
+            ? ""
+            : grandTotal
+        }
         onChange={(e) =>
           setGrandTotal(
             Number(
               e.target.value
-            )
+            ) || 0
           )
         }
+        placeholder="Enter Quotation Amount"
         className="w-full border p-3 rounded mb-4"
       />
 

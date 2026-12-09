@@ -107,7 +107,7 @@ export async function generateEnquiryCataloguePdf(
     );
   }
 
-  doc.moveDown(2);
+  doc.moveDown(3);
 
   // PRODUCTS
 
@@ -120,6 +120,11 @@ export async function generateEnquiryCataloguePdf(
     }
 
     const startY = doc.y;
+
+    
+
+    const imageY = startY + 10;
+    const contentY = startY + 10;
 
     const product =
       item.product || item;
@@ -154,7 +159,7 @@ export async function generateEnquiryCataloguePdf(
         doc.image(
           imagePath,
           40,
-          startY,
+          imageY,
           {
             width: 120,
             height: 120,
@@ -208,76 +213,52 @@ export async function generateEnquiryCataloguePdf(
       .text(
         `${index + 1}. ${product.name}`,
         190,
-        startY
+        imageY
       );
 
     doc
       .fillColor("black")
-      .fontSize(11);
+      .fontSize(10);
 
-    doc
-      .fontSize(16)
-      .fillColor("#b8860b")
-      .text(
-        `${index + 1}. ${product.name}`,
-        190,
-        startY
-      );
-
-    doc
-      .fillColor("black")
-      .fontSize(11);
-
+    
     doc.text(
-      `Tag No      : ${product.tagNo || "-"}`
+      `Tag No: ${product.tagNo || "-"}`
     );
 
     doc.text(
-      `Design No   : ${product.designNo || "-"}`
+      `Design No: ${product.designNo || "-"}`
     );
 
     doc.text(
-      `Metal       : ${product.metalType || "-"}`
+      `Purity: ${product.purity || "-"}  |  ${product.metalType || "-"}`
     );
 
     doc.text(
-      `Purity      : ${product.purity || "-"}`
+      `Gross: ${product.grossWeight || 0} g  |  Net: ${product.netWeight || 0} g`
     );
 
     doc.text(
-      `Gross Wt    : ${product.grossWeight || 0} g`
+      `Stone: ${product.totalStoneWeight || 0} g  |  PCS: ${product.totalStonePcs || 0}`
     );
 
     doc.text(
-      `Net Wt      : ${product.netWeight || 0} g`
-    );
-
-    doc.text(
-      `Stone Wt    : ${product.totalStoneWeight || 0} g`
-    );
-
-    doc.text(
-      `Stone PCS   : ${product.totalStonePcs || 0}`
-    );
-
-    doc.text(
-      `Quantity    : ${item.quantity || 1}`
+      `Qty: ${item.quantity || 1}`
     );
 
 
     doc
       .roundedRect(
         30,
-        startY - 10,
+        startY,
         520,
-        140,
+        170,
         8
       )
       .strokeColor("#dddddd")
       .stroke();
 
     doc.y =
-      startY + 155;
+      startY + 185;
   }
 
   // NOTES
