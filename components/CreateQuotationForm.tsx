@@ -9,15 +9,15 @@ import {
   showError,
 } from "@/src/lib/toast";
 
+interface Props {
+  enquiryId: string;
+  totalNetWeight: number;
+}
+
 export default function CreateQuotationForm({
   enquiryId,
-
-  estimatedTotal,
-}: {
-  enquiryId: string;
-
-  estimatedTotal: number;
-}) {
+  totalNetWeight,
+}: Props) {
   const router =
     useRouter();
 
@@ -25,14 +25,28 @@ export default function CreateQuotationForm({
     useState(false);
 
   const [
-    grandTotal,
-    setGrandTotal,
-  ] = useState(
-    estimatedTotal
-  );
+    additionalCharge,
+    setAdditionalCharge,
+  ] = useState(7);
 
   const [notes, setNotes] =
     useState("");
+
+  const purityWeight =
+    totalNetWeight *
+    (92 / 100);
+
+  const grandTotal =
+    Number(
+      (
+        purityWeight +
+        (
+          purityWeight *
+          additionalCharge
+        ) /
+          100
+      ).toFixed(3)
+    );
 
   async function createQuote() {
     try {
@@ -62,24 +76,25 @@ export default function CreateQuotationForm({
       const data =
         await response.json();
 
-        if (!response.ok) {
-            throw new Error(
-                data.error
-            );
-        }
-
-        showSuccess(
-          "Quotation sent successfully ✅"
+      if (!response.ok) {
+        throw new Error(
+          data.error
         );
+      }
+
+      showSuccess(
+        "Quotation sent successfully ✅"
+      );
 
       router.push(
         "/admin/quotations"
       );
     } catch (error) {
-        console.error(error);
-        showError(
+      console.error(error);
+
+      showError(
         "Failed to create quotation"
-        );
+      );
     } finally {
       setLoading(false);
     }
@@ -88,27 +103,79 @@ export default function CreateQuotationForm({
   return (
     <div className="bg-white rounded-xl shadow p-6">
 
-      <h2 className="text-2xl font-bold mb-4">
+      <h2 className="text-2xl font-bold mb-6">
         Create Quotation
       </h2>
 
-      <input
-        type="number"
-        value={
-          grandTotal === 0
-            ? ""
-            : grandTotal
-        }
-        onChange={(e) =>
-          setGrandTotal(
-            Number(
-              e.target.value
-            ) || 0
+      <div className="grid md:grid-cols-2 gap-4 mb-6">
+
+        <div>
+          <label className="block text-sm font-medium mb-2">
+            Total Net Weight
+          </label>
+
+          <input
+            type="number"
+            value={totalNetWeight}
+            disabled
+            className="w-full border p-3 rounded bg-gray-100"
+          />
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium mb-2">
+            Rate
+          </label>
+
+          <input
+            type="number"
+            value={92}
+            disabled
+            className="w-full border p-3 rounded bg-gray-100"
+          />
+        </div>
+
+      </div>
+
+      <div className="mb-6">
+        <label className="block text-sm font-medium mb-2">
+          Additional Percentage
+        </label>
+
+        <input
+          type="number"
+          value={additionalCharge}
+          onChange={(e) =>
+            setAdditionalCharge(
+              Number(
+                e.target.value
+              ) || 0
+            )
+          }
+          className="w-full border p-3 rounded"
+        />
+      </div>
+
+      <div className="mb-6 p-4 rounded-lg bg-yellow-50 border border-yellow-200">
+
+        <p className="text-sm text-gray-600">
+          Formula
+        </p>
+
+        <p className="font-medium">
+          (
+            {totalNetWeight}
+            × 92%
           )
-        }
-        placeholder="Enter Quotation Amount"
-        className="w-full border p-3 rounded mb-4"
-      />
+          +
+          {additionalCharge}%
+        </p>
+
+        <p className="text-2xl font-bold text-amber-700 mt-2">
+          ₹ {grandTotal.toFixed(3)}
+        </p>
+
+      </div>
 
       <textarea
         rows={5}

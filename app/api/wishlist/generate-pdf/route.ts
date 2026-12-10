@@ -122,7 +122,7 @@ export async function GET() {
       .fillColor("white")
       .fontSize(28)
       .text(
-        "RAJKOS Jewels LLP",
+        "GRT Jewelers",
         40,
         35
       );
