@@ -141,9 +141,11 @@ export async function POST(
           </p>
 
           <p>
-            Fine Gold:
+            Amount:
             <b>
-              ${grandTotal.toFixed(3)} g
+              ₹${Number(
+                grandTotal
+              ).toFixed(2)}
             </b>
           </p>
 

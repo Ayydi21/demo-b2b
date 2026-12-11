@@ -135,14 +135,10 @@ export async function generateQuotationCataloguePdf(
             imagePath
           );
 
-        doc.text(
-          `Design No: ${product.designNo || "-"}`
-        );
-
         doc.image(
           imageBuffer,
           40,
-          startY +20,
+          startY,
           {
             fit: [
               120,
@@ -189,7 +185,7 @@ export async function generateQuotationCataloguePdf(
       .text(
         `${index + 1}. ${product.name}`,
         190,
-        startY + 20
+        startY
       );
 
     doc
@@ -200,7 +196,18 @@ export async function generateQuotationCataloguePdf(
       `Tag No: ${product.tagNo || "-"}`
     );
 
-    
+    doc.text(
+      `Design No: ${product.designNo || "-"}`
+    );
+
+    doc.text(
+      `Purity: ${product.purity || "-"}`
+    );
+
+    doc.text(
+      `Metal Type: ${product.metalType || "-"}`
+    );
+
     doc.text(
       `Gross Weight: ${product.grossWeight || 0} g`
     );
@@ -211,12 +218,6 @@ export async function generateQuotationCataloguePdf(
 
     doc.text(
       `Stone Weight: ${product.totalStoneWeight || 0} g`
-    );
-
-    doc.text(
-      `Stone Cost: ₹${(
-        product.totalStoneMrp || 0
-      ).toFixed(2)}`
     );
 
     doc.text(
@@ -242,54 +243,25 @@ export async function generateQuotationCataloguePdf(
       30,
       startY - 10,
       520,
-      160,
+      140,
       8
     )
     .strokeColor("#dddddd")
     .stroke();
 
     doc.y =
-      startY + 175;
+      startY + 155;
   }
 
   // TOTAL
 
-  doc.moveDown(2);
-
-  const totalStoneCost =
-    items.reduce(
-      (sum, item) =>
-        sum +
-        Number(
-          (
-            item.product ||
-            item
-          ).totalStoneMrp || 0
-        ),
-      0
-    );
-
-  console.log(
-    "TOTAL STONE COST:",
-    totalStoneCost
-  );
-
-  doc
-    .fontSize(16)
-    .fillColor("#b8860b")
-    .text(
-      `Total Stone Cost: ₹${totalStoneCost.toFixed(
-        2
-      )}`
-    );
-
-  doc.moveDown(0.5);
+  doc.moveDown();
 
   doc
     .fontSize(18)
     .fillColor("#b8860b")
     .text(
-      `Fine Gold: ${grandTotal.toFixed(3)} g`,
+      `Grand Total: ₹${Number(grandTotal).toFixed(2)}`
     );
 
   // NOTES

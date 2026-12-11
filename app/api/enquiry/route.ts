@@ -84,6 +84,11 @@ export async function POST(
         },
       });
 
+    console.log(
+      "ENQUIRY SAVED:",
+      enquiry.id
+    );
+
     const enquiryItems =
       items
         .map(
@@ -241,7 +246,9 @@ export async function POST(
       </div>
     `;
 
-   
+    console.log(
+      JSON.stringify(items, null, 2)
+    );
     const pdfBuffer =
       await generateEnquiryCataloguePdf(
         enquiry,
@@ -275,7 +282,9 @@ export async function POST(
         ],
       });
 
-    
+      console.log(
+        "ENQUIRY EMAIL SENT"
+      );
     } catch (err) {
       console.error(
         "ENQUIRY EMAIL FAILED:",

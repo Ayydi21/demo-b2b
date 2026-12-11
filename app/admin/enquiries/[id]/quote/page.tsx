@@ -60,28 +60,15 @@ export default async function CreateQuotationPage({
     );
   }
 
-
-  const totalNetWeight =
+  const estimatedTotal =
     enquiry.items.reduce(
       (sum, item) =>
         sum +
-        Number(
-          item.product.netWeight || 0
-        ),
+        ((item.product.price ||
+          0) *
+          item.quantity),
       0
     );
-
-  const totalStoneCost =
-    enquiry.items.reduce(
-      (sum, item) =>
-        sum +
-        Number(
-          item.product.totalStoneMrp || 0
-        ),
-      0
-    );
-
-
 
   return (
     <div className="max-w-7xl mx-auto p-10">
@@ -274,10 +261,6 @@ export default async function CreateQuotationPage({
                 </th>
 
                 <th className="p-3 border text-left">
-                  Stone Cost
-                </th>
-
-                <th className="p-3 border text-left">
                   Stone PCS
                 </th>
 
@@ -357,10 +340,6 @@ export default async function CreateQuotationPage({
                     </td>
 
                     <td className="p-3 border">
-                      ₹{item.product.totalStoneMrp || 0}
-                    </td>
-
-                    <td className="p-3 border">
                       {item.product.totalStonePcs}
                     </td>           
                     
@@ -431,7 +410,18 @@ export default async function CreateQuotationPage({
                 </span>
                 </div>
 
-               
+                <div className="flex justify-between font-bold text-lg">
+                <span>
+                    Estimated Value
+                </span>
+
+                <span>
+                    ₹
+                    {estimatedTotal.toFixed(
+                    2
+                    )}
+                </span>
+                </div>
 
             </div>
 
@@ -470,7 +460,7 @@ export default async function CreateQuotationPage({
             </div>
 
             <div className="flex justify-between">
-              <span>Stone Weight</span>             
+              <span>Stone Weight</span>
 
               <span>
                 {enquiry.items
@@ -486,24 +476,16 @@ export default async function CreateQuotationPage({
               </span>
             </div>
 
-            <div className="flex justify-between">
-              <span>Stone Cost</span>
-
-              <span>
-                ₹{totalStoneCost.toFixed(3)}
-              </span>
-            </div>
-
         </div>
 
     <div className="mt-8">
 
     <CreateQuotationForm
         enquiryId={enquiry.id}
-        totalNetWeight={
-          totalNetWeight
+        estimatedTotal={
+        estimatedTotal
         }
-      />
+    />
 
     </div>
 

@@ -139,6 +139,17 @@ export async function generateEnquiryCataloguePdf(
         product.imageUrl
       );
 
+      console.log(
+        "IMAGE PATH:",
+        imagePath
+      );
+
+      console.log(
+        "FILE EXISTS:",
+        fs.existsSync(
+          imagePath
+        )
+      );
 
       if (
         fs.existsSync(
